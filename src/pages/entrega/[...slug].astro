@@ -1,0 +1,32 @@
+---
+import { getCollection, render, type CollectionEntry } from "astro:content";
+import DocumentLayout from "../../layouts/DocumentLayout.astro";
+
+export async function getStaticPaths() {
+  const entries = await getCollection("deliveries");
+  return entries.map((entry) => ({
+    params: { slug: entry.slug },
+    props: { entry }
+  }));
+}
+
+const { entry } = Astro.props as { entry: CollectionEntry<"deliveries"> };
+const { Content } = await render(entry);
+---
+
+<DocumentLayout
+  title={entry.data.title}
+  description={entry.data.summary}
+  sectionLabel="Entrega"
+>
+  <div class="document-content">
+    <h1>{entry.data.title}</h1>
+    {entry.data.summary && <p>{entry.data.summary}</p>}
+    {entry.data.stage && (
+      <p class="text-xs font-semibold uppercase tracking-[0.12em] text-[var(--color-muted)]">
+        {entry.data.stage}
+      </p>
+    )}
+    <Content />
+  </div>
+</DocumentLayout>

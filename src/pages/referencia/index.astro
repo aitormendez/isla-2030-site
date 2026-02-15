@@ -1,0 +1,38 @@
+---
+import { getCollection } from "astro:content";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+
+const entries = (await getCollection("reference")).sort(
+  (first, second) => first.data.order - second.data.order
+);
+---
+
+<BaseLayout
+  title="Referencia | Una isla para un Mundial"
+  description="Listado de documentos base para el desarrollo conceptual."
+>
+  <section class="mx-auto max-w-4xl">
+    <h1 class="text-3xl font-semibold tracking-tight md:text-4xl">Referencia</h1>
+    <p class="mt-3 text-sm text-[var(--color-muted)] md:text-base">
+      Documentos de base para sustentar el desarrollo conceptual y estratégico.
+    </p>
+
+    <ul class="mt-8 grid gap-3">
+      {
+        entries.map((entry) => (
+          <li>
+            <a
+              href={`/referencia/${entry.slug}`}
+              class="block rounded-lg border border-[var(--color-border)] bg-[var(--color-surface)] px-5 py-4 transition hover:border-[var(--color-accent)]"
+            >
+              <p class="text-lg font-medium">{entry.data.title}</p>
+              {entry.data.summary && (
+                <p class="mt-2 text-sm text-[var(--color-muted)]">{entry.data.summary}</p>
+              )}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+</BaseLayout>

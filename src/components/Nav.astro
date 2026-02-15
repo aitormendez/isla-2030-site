@@ -1,0 +1,197 @@
+---
+import { getCollection } from "astro:content";
+
+const normalizePath = (path: string) => {
+  if (path !== "/" && path.endsWith("/")) {
+    return path.slice(0, -1);
+  }
+  return path;
+};
+
+const currentPath = normalizePath(Astro.url.pathname);
+
+const references = (await getCollection("reference"))
+  .sort((first, second) => first.data.order - second.data.order)
+  .map((entry) => ({
+    label: entry.data.title,
+    href: `/referencia/${entry.slug}`
+  }));
+
+const deliveries = (await getCollection("deliveries"))
+  .sort((first, second) => first.data.order - second.data.order)
+  .map((entry) => ({
+    label: entry.data.title,
+    href: `/entrega/${entry.slug}`
+  }));
+
+const navGroups = [
+  { id: "referencia", label: "Referencia", basePath: "/referencia", items: references },
+  { id: "entrega", label: "Entrega", basePath: "/entrega", items: deliveries }
+];
+
+const isActive = (href: string) => currentPath === normalizePath(href);
+const isGroupActive = (basePath: string, hrefs: string[]) => {
+  if (currentPath === basePath) {
+    return true;
+  }
+  return hrefs.some((href) => isActive(href));
+};
+---
+
+<header class="sticky top-0 z-20 border-b border-[var(--color-border)] bg-[color-mix(in_oklab,var(--color-bg),transparent_8%)] backdrop-blur">
+  <div class="mx-auto flex w-full max-w-6xl flex-wrap items-center gap-4 px-4 py-4 md:px-6">
+    <a href="/" class="text-sm font-semibold uppercase tracking-[0.18em] text-[var(--color-text)]">
+      Una Isla 2030
+    </a>
+
+    <button
+      type="button"
+      class="ml-auto inline-flex items-center justify-center rounded-md border border-[var(--color-border)] px-3 py-2 text-xs font-semibold uppercase tracking-[0.12em] text-[var(--color-text)] transition hover:border-[var(--color-accent)] hover:text-[var(--color-accent)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-accent)] md:hidden"
+      aria-controls="primary-navigation"
+      aria-expanded="false"
+      data-menu-toggle
+    >
+      Menú
+    </button>
+
+    <nav
+      id="primary-navigation"
+      data-menu-root
+      class="hidden w-full md:ml-auto md:block md:w-auto"
+      aria-label="Navegación principal"
+    >
+      <ul class="flex flex-col gap-3 md:flex-row md:items-center md:gap-4">
+        {
+          navGroups.map((group) => {
+            const groupActive = isGroupActive(
+              group.basePath,
+              group.items.map((item) => item.href)
+            );
+
+            return (
+              <li class="relative">
+                <details class="group/nav" open={groupActive} data-nav-group>
+                  <summary
+                    class:list={[
+                      "flex cursor-pointer list-none items-center gap-2 rounded-md px-3 py-2 text-sm font-medium transition marker:content-['']",
+                      groupActive
+                        ? "text-[var(--color-accent)]"
+                        : "text-[var(--color-text)] hover:text-[var(--color-accent)]"
+                    ]}
+                    aria-haspopup="true"
+                  >
+                    <span>{group.label}</span>
+                    <svg
+                      viewBox="0 0 16 16"
+                      aria-hidden="true"
+                      class="h-3 w-3 transition-transform group-open/nav:rotate-180"
+                    >
+                      <path
+                        d="M3.5 6.5L8 11l4.5-4.5"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.5"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      />
+                    </svg>
+                  </summary>
+
+                  <ul class="mt-2 grid gap-1 border-t border-[var(--color-border)] pt-2 md:absolute md:left-0 md:z-20 md:mt-1 md:min-w-56 md:rounded-lg md:border md:border-[var(--color-border)] md:bg-[var(--color-surface)] md:p-2 md:shadow-[0_12px_40px_rgba(0,0,0,0.35)]">
+                    <li>
+                      <a
+                        href={group.basePath}
+                        class:list={[
+                          "block rounded-md px-3 py-2 text-sm transition",
+                          isActive(group.basePath)
+                            ? "bg-[var(--color-panel)] text-[var(--color-accent)]"
+                            : "text-[var(--color-text)] hover:bg-[var(--color-panel)] hover:text-[var(--color-accent)]"
+                        ]}
+                      >
+                        Índice
+                      </a>
+                    </li>
+                    {
+                      group.items.map((item) => (
+                        <li>
+                          <a
+                            href={item.href}
+                            class:list={[
+                              "block rounded-md px-3 py-2 text-sm transition",
+                              isActive(item.href)
+                                ? "bg-[var(--color-panel)] text-[var(--color-accent)]"
+                                : "text-[var(--color-text)] hover:bg-[var(--color-panel)] hover:text-[var(--color-accent)]"
+                            ]}
+                          >
+                            {item.label}
+                          </a>
+                        </li>
+                      ))
+                    }
+                  </ul>
+                </details>
+              </li>
+            );
+          })
+        }
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<script is:inline>
+  const menuToggle = document.querySelector("[data-menu-toggle]");
+  const menuRoot = document.querySelector("[data-menu-root]");
+  const groups = Array.from(document.querySelectorAll("[data-nav-group]"));
+
+  const closeGroups = () => {
+    groups.forEach((group) => group.removeAttribute("open"));
+  };
+
+  if (menuToggle instanceof HTMLButtonElement && menuRoot instanceof HTMLElement) {
+    menuToggle.addEventListener("click", () => {
+      const expanded = menuToggle.getAttribute("aria-expanded") === "true";
+      menuToggle.setAttribute("aria-expanded", String(!expanded));
+      menuRoot.classList.toggle("hidden", expanded);
+    });
+
+    menuRoot.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => {
+        if (window.matchMedia("(max-width: 767px)").matches) {
+          menuToggle.setAttribute("aria-expanded", "false");
+          menuRoot.classList.add("hidden");
+        }
+      });
+    });
+  }
+
+  groups.forEach((group) => {
+    group.addEventListener("toggle", () => {
+      if (!group.open || !window.matchMedia("(min-width: 768px)").matches) {
+        return;
+      }
+
+      groups.forEach((candidate) => {
+        if (candidate !== group) {
+          candidate.removeAttribute("open");
+        }
+      });
+    });
+  });
+
+  document.addEventListener("click", (event) => {
+    if (!(event.target instanceof Node)) {
+      return;
+    }
+
+    if (!groups.some((group) => group.contains(event.target))) {
+      closeGroups();
+    }
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") {
+      closeGroups();
+    }
+  });
+</script>
