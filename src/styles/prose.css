@@ -28,6 +28,8 @@
     code,
     pre,
     img,
+    figure,
+    figcaption,
     strong,
     em,
     hr,
@@ -128,6 +130,29 @@
   display: block;
   width: 100%;
   height: auto;
+}
+
+.prose :where(figure):not(:where(.not-prose, .not-prose *)) {
+  margin: 1rem 0;
+  display: grid;
+  gap: 0.5rem;
+}
+
+.prose :where(figure > img):not(:where(.not-prose, .not-prose *)) {
+  margin: 0;
+}
+
+.prose :where(figcaption):not(:where(.not-prose, .not-prose *)) {
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.35;
+  color: var(--color-muted);
+}
+
+.prose :where(figcaption p):not(:where(.not-prose, .not-prose *)) {
+  margin: 0;
+  color: inherit;
+  font: inherit;
 }
 
 .prose :where(hr):not(:where(.not-prose, .not-prose *)) {
