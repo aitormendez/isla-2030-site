@@ -19,14 +19,16 @@ const { Content } = await render(entry);
   description={entry.data.summary}
   sectionLabel="Entrega"
 >
-  <div class="document-content">
-    <h1>{entry.data.title}</h1>
-    {entry.data.summary && <p>{entry.data.summary}</p>}
-    {entry.data.stage && (
-      <p class="text-xs font-semibold uppercase tracking-[0.12em] text-[var(--color-muted)]">
-        {entry.data.stage}
-      </p>
-    )}
+  {entry.data.summary && (
+    <p class="mb-4 font-sans text-sm text-(--color-muted)">{entry.data.summary}</p>
+  )}
+  {entry.data.stage && (
+    <p class="mb-3 font-sans text-xs font-semibold uppercase tracking-[0.12em] text-(--color-muted)">
+      {entry.data.stage}
+    </p>
+  )}
+  <div class="prose">
+    <h1 class="font-sans !mb-8">{entry.data.title}</h1>
     <Content />
   </div>
 </DocumentLayout>

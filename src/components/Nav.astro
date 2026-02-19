@@ -14,19 +14,24 @@ const references = (await getCollection("reference"))
   .sort((first, second) => first.data.order - second.data.order)
   .map((entry) => ({
     label: entry.data.title,
-    href: `/referencia/${entry.slug}`
+    href: `/referencia/${entry.slug}`,
   }));
 
 const deliveries = (await getCollection("deliveries"))
   .sort((first, second) => first.data.order - second.data.order)
   .map((entry) => ({
     label: entry.data.title,
-    href: `/entrega/${entry.slug}`
+    href: `/entrega/${entry.slug}`,
   }));
 
 const navGroups = [
-  { id: "referencia", label: "Referencia", basePath: "/referencia", items: references },
-  { id: "entrega", label: "Entrega", basePath: "/entrega", items: deliveries }
+  {
+    id: "referencia",
+    label: "Referencia",
+    basePath: "/referencia",
+    items: references,
+  },
+  { id: "entrega", label: "Entrega", basePath: "/entrega", items: deliveries },
 ];
 
 const isActive = (href: string) => currentPath === normalizePath(href);
@@ -38,15 +43,22 @@ const isGroupActive = (basePath: string, hrefs: string[]) => {
 };
 ---
 
-<header class="sticky top-0 z-20 border-b border-[var(--color-border)] bg-[color-mix(in_oklab,var(--color-bg),transparent_8%)] backdrop-blur">
-  <div class="mx-auto flex w-full max-w-6xl flex-wrap items-center gap-4 px-4 py-4 md:px-6">
-    <a href="/" class="text-sm font-semibold uppercase tracking-[0.12em] text-[var(--color-text)]">
+<header
+  class="sticky top-0 z-20 border-b border-(--color-border) bg-[color-mix(in_oklab,var(--color-bg),transparent_8%)] font-sans backdrop-blur"
+>
+  <div
+    class="mx-auto flex w-full max-w-6xl flex-wrap items-center gap-4 px-4 py-4 md:px-6"
+  >
+    <a
+      href="/"
+      class="text-sm font-semibold uppercase tracking-[0.12em] text-(--color-text)"
+    >
       Una isla 2030 para un mundial 2030
     </a>
 
     <button
       type="button"
-      class="ml-auto inline-flex items-center justify-center rounded-md border border-[var(--color-border)] px-3 py-2 text-xs font-semibold uppercase tracking-[0.12em] text-[var(--color-text)] transition hover:border-[var(--color-accent)] hover:text-[var(--color-accent)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-accent)] md:hidden"
+      class="ml-auto inline-flex items-center justify-center rounded-md border border-(--color-border) px-3 py-2 text-xs font-semibold uppercase tracking-[0.12em] text-(--color-text) transition hover:border-(--color-accent) hover:text-(--color-accent) focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--color-accent) md:hidden"
       aria-controls="primary-navigation"
       aria-expanded="false"
       data-menu-toggle
@@ -65,18 +77,18 @@ const isGroupActive = (basePath: string, hrefs: string[]) => {
           navGroups.map((group) => {
             const groupActive = isGroupActive(
               group.basePath,
-              group.items.map((item) => item.href)
+              group.items.map((item) => item.href),
             );
 
             return (
               <li class="relative">
-                <details class="group/nav" open={groupActive} data-nav-group>
+                <details class="group/nav" data-nav-group>
                   <summary
                     class:list={[
                       "flex cursor-pointer list-none items-center gap-2 rounded-md px-3 py-2 text-sm font-medium transition marker:content-['']",
                       groupActive
-                        ? "text-[var(--color-accent)]"
-                        : "text-[var(--color-text)] hover:text-[var(--color-accent)]"
+                        ? "text-(--color-accent)"
+                        : "text-(--color-text) hover:text-(--color-accent)",
                     ]}
                     aria-haspopup="true"
                   >
@@ -97,37 +109,35 @@ const isGroupActive = (basePath: string, hrefs: string[]) => {
                     </svg>
                   </summary>
 
-                  <ul class="mt-2 grid gap-1 border-t border-[var(--color-border)] pt-2 md:absolute md:left-0 md:z-20 md:mt-1 md:min-w-56 md:rounded-lg md:border md:border-[var(--color-border)] md:bg-[var(--color-surface)] md:p-2 md:shadow-[0_12px_40px_rgba(0,0,0,0.35)]">
+                  <ul class="mt-2 grid gap-1 border-t border-(--color-border) pt-2 md:absolute md:right-0 md:left-auto md:z-20 md:mt-1 md:min-w-56 md:max-w-[calc(100vw-1rem)] md:rounded md:border md:border-(--color-border) md:bg-(--color-surface) md:p-2 md:shadow-[0_12px_40px_rgba(0,0,0,0.35)] xl:left-0 xl:right-auto xl:max-w-none">
                     <li>
                       <a
                         href={group.basePath}
                         class:list={[
-                          "block rounded-md px-3 py-2 text-sm transition",
+                          "block whitespace-normal rounded-md px-3 py-2 text-sm transition",
                           isActive(group.basePath)
-                            ? "bg-[var(--color-panel)] text-[var(--color-accent)]"
-                            : "text-[var(--color-text)] hover:bg-[var(--color-panel)] hover:text-[var(--color-accent)]"
+                            ? "bg-(--color-panel) text-(--color-accent)"
+                            : "text-(--color-text) hover:bg-(--color-panel) hover:text-(--color-accent)",
                         ]}
                       >
                         Índice
                       </a>
                     </li>
-                    {
-                      group.items.map((item) => (
-                        <li>
-                          <a
-                            href={item.href}
-                            class:list={[
-                              "block rounded-md px-3 py-2 text-sm transition",
-                              isActive(item.href)
-                                ? "bg-[var(--color-panel)] text-[var(--color-accent)]"
-                                : "text-[var(--color-text)] hover:bg-[var(--color-panel)] hover:text-[var(--color-accent)]"
-                            ]}
-                          >
-                            {item.label}
-                          </a>
-                        </li>
-                      ))
-                    }
+                    {group.items.map((item) => (
+                      <li>
+                        <a
+                          href={item.href}
+                          class:list={[
+                            "block whitespace-normal rounded-md px-3 py-2 text-sm transition",
+                            isActive(item.href)
+                              ? "bg-(--color-panel) text-(--color-accent)"
+                              : "text-(--color-text) hover:bg-(--color-panel) hover:text-(--color-accent)",
+                          ]}
+                        >
+                          {item.label}
+                        </a>
+                      </li>
+                    ))}
                   </ul>
                 </details>
               </li>
@@ -148,7 +158,10 @@ const isGroupActive = (basePath: string, hrefs: string[]) => {
     groups.forEach((group) => group.removeAttribute("open"));
   };
 
-  if (menuToggle instanceof HTMLButtonElement && menuRoot instanceof HTMLElement) {
+  if (
+    menuToggle instanceof HTMLButtonElement &&
+    menuRoot instanceof HTMLElement
+  ) {
     menuToggle.addEventListener("click", () => {
       const expanded = menuToggle.getAttribute("aria-expanded") === "true";
       menuToggle.setAttribute("aria-expanded", String(!expanded));

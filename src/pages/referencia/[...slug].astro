@@ -6,7 +6,7 @@ export async function getStaticPaths() {
   const entries = await getCollection("reference");
   return entries.map((entry) => ({
     params: { slug: entry.slug },
-    props: { entry }
+    props: { entry },
   }));
 }
 
@@ -19,9 +19,17 @@ const { Content } = await render(entry);
   description={entry.data.summary}
   sectionLabel="Referencia"
 >
-  <div class="document-content">
-    <h1>{entry.data.title}</h1>
-    {entry.data.summary && <p>{entry.data.summary}</p>}
+  {
+    entry.data.summary && (
+      <p class="mb-4 font-sans text-sm text-(--color-muted)">
+        {entry.data.summary}
+      </p>
+    )
+  }
+  <div class="prose pt-10">
+    <h1 class="font-sans !mb-8 md:!mb-16">
+      {entry.data.title}
+    </h1>
     <Content />
   </div>
 </DocumentLayout>

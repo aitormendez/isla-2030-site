@@ -1,5 +1,5 @@
 ---
-import "../styles/global.css";
+import "../styles/main.css";
 import Nav from "../components/Nav.astro";
 
 interface Props {
@@ -24,7 +24,7 @@ const {
     <meta name="description" content={description} />
     <title>{title}</title>
   </head>
-  <body>
+  <body class="font-sans">
     <Nav />
     <main class="mx-auto w-full max-w-6xl px-4 py-10 md:px-6 md:py-12">
       <slot />

@@ -3,10 +3,10 @@ import { getCollection } from "astro:content";
 import BaseLayout from "../layouts/BaseLayout.astro";
 
 const references = (await getCollection("reference")).sort(
-  (first, second) => first.data.order - second.data.order
+  (first, second) => first.data.order - second.data.order,
 );
 const deliveries = (await getCollection("deliveries")).sort(
-  (first, second) => first.data.order - second.data.order
+  (first, second) => first.data.order - second.data.order,
 );
 ---
 
@@ -14,34 +14,51 @@ const deliveries = (await getCollection("deliveries")).sort(
   title="Una isla 2030 para un mundial 2030 | Hub documental"
   description="Portal de presentación de referencias y entregas del proyecto."
 >
-  <section class="grid gap-5 rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)] p-6 md:p-8">
-    <p class="text-xs font-semibold uppercase tracking-[0.2em] text-[var(--color-muted)]">Proyecto</p>
-    <h1 class="text-3xl font-semibold tracking-tight md:text-4xl">Una isla 2030 para un mundial 2030</h1>
-    <p class="max-w-3xl text-sm text-[var(--color-muted)] md:text-base">
-      Este espacio organiza documentos de referencia y entregas por etapas para revisión y
-      anotación colaborativa.
+  <section
+    class="grid gap-5 rounded border border-(--color-border) bg-(--color-surface) p-6 md:p-8"
+  >
+    <p
+      class="text-xs font-semibold uppercase tracking-[0.2em] text-(--color-muted)"
+    >
+      Proyecto
+    </p>
+    <h1 class="text-3xl font-semibold tracking-tight md:text-4xl">
+      Una isla 2030 para un mundial 2030
+    </h1>
+    <p class="max-w-3xl text-sm text-(--color-muted) md:text-base">
+      Este espacio organiza documentos de referencia y entregas por etapas para
+      revisión y anotación colaborativa.
     </p>
   </section>
 
   <section class="mt-8 grid gap-4 md:grid-cols-2">
     <a
       href="/referencia"
-      class="rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] p-5 transition hover:border-[var(--color-accent)]"
+      class="rounded-xl border border-(--color-border) bg-(--color-surface) p-5 transition hover:border-(--color-accent)"
     >
-      <p class="text-xs font-semibold uppercase tracking-[0.14em] text-[var(--color-muted)]">Referencia</p>
+      <p
+        class="text-xs font-semibold uppercase tracking-[0.14em] text-(--color-muted)"
+      >
+        Referencia
+      </p>
       <p class="mt-2 text-lg font-medium">{references.length} documento(s)</p>
-      <p class="mt-2 text-sm text-[var(--color-muted)]">
-        Briefing, contexto y análisis para alinear estrategia antes de cada entrega.
+      <p class="mt-2 text-sm text-(--color-muted)">
+        Briefing, contexto y análisis para alinear estrategia antes de cada
+        entrega.
       </p>
     </a>
 
     <a
       href="/entrega"
-      class="rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] p-5 transition hover:border-[var(--color-accent)]"
+      class="rounded-xl border border-(--color-border) bg-(--color-surface) p-5 transition hover:border-(--color-accent)"
     >
-      <p class="text-xs font-semibold uppercase tracking-[0.14em] text-[var(--color-muted)]">Entrega</p>
+      <p
+        class="text-xs font-semibold uppercase tracking-[0.14em] text-(--color-muted)"
+      >
+        Entrega
+      </p>
       <p class="mt-2 text-lg font-medium">{deliveries.length} documento(s)</p>
-      <p class="mt-2 text-sm text-[var(--color-muted)]">
+      <p class="mt-2 text-sm text-(--color-muted)">
         Documentación de trabajo publicada por etapas para feedback del cliente.
       </p>
     </a>
