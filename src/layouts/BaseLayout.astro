@@ -11,6 +11,11 @@ const {
   title = "Una isla 2030 para un mundial 2030",
   description = "Espacio de publicación de documentos de estrategia, referencia y entregas."
 } = Astro.props;
+
+const privateSite = import.meta.env.PUBLIC_SITE_PRIVATE !== "false";
+const robotsContent = privateSite
+  ? "noindex, nofollow, noarchive, nosnippet, max-image-preview:none"
+  : "index, follow";
 ---
 
 <!doctype html>
@@ -22,6 +27,8 @@ const {
     <meta name="viewport" content="width=device-width" />
     <meta name="generator" content={Astro.generator} />
     <meta name="description" content={description} />
+    <meta name="robots" content={robotsContent} />
+    <meta name="googlebot" content={robotsContent} />
     <title>{title}</title>
   </head>
   <body class="font-sans">

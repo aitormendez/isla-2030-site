@@ -9,7 +9,8 @@ interface Props {
 
 const { title, description, sectionLabel } = Astro.props;
 
-const hypothesisEnabled = import.meta.env.PUBLIC_HYPOTHESIS_ENABLED !== "false";
+const privateSite = import.meta.env.PUBLIC_SITE_PRIVATE !== "false";
+const hypothesisEnabled = !privateSite && import.meta.env.PUBLIC_HYPOTHESIS_ENABLED === "true";
 const hypothesisGroup = import.meta.env.PUBLIC_HYPOTHESIS_GROUP;
 ---
 
